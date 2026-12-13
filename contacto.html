@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Contactá a FuerzaBase para asesoramiento sobre equipamiento de fuerza, suplementación o compras mayoristas en Córdoba."
+  />
+  <title>FuerzaBase | Contacto</title>
+  <link rel="stylesheet" href="./css/principal.css" />
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/contacto.js"></script>
+</head>
+<body>
+  <!-- Cabecera principal -->
+  <header class="header">
+    <div class="header__marca">
+      <a class="header__logo" href="./index.html" aria-label="FuerzaBase, ir al inicio">
+        FuerzaBase
+      </a>
+    </div>
+
+    <button
+      class="header__btn-menu"
+      id="btn-menu"
+      type="button"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="nav-principal"
+    >
+      ☰
+    </button>
+
+    <nav class="header__nav" id="nav-principal" aria-label="Navegación principal">
+      <ul class="header__lista">
+        <li class="header__item">
+          <a class="header__enlace" href="./index.html">Inicio</a>
+        </li>
+        <li class="header__item">
+          <a class="header__enlace" href="./catalogo.html">Catálogo</a>
+        </li>
+        <li class="header__item">
+          <a class="header__enlace header__enlace--activo" href="./contacto.html" aria-current="page">
+            Contacto
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="main main-contacto">
+    <section class="contacto-intro" aria-labelledby="contacto-titulo">
+      <h1 class="contacto-intro__titulo" id="contacto-titulo">Contacto y Asesoramiento</h1>
+      <p class="contacto-intro__descripcion">
+        ¿Tenés dudas sobre talles de cinturón o rodilleras, suplementación o compras por mayor para gimnasios?
+        Completá el formulario y te respondemos a la brevedad.
+      </p>
+    </section>
+
+    <div class="contacto-layout">
+      <!-- Formulario de consulta -->
+      <section class="contacto-form-seccion" aria-labelledby="form-contacto-titulo">
+        <h2 class="contacto-form-seccion__titulo" id="form-contacto-titulo">Envianos tu consulta</h2>
+
+        <form class="contacto-form" id="form-contacto" action="#" method="post">
+          <div class="contacto-form__campo">
+            <label class="contacto-form__label" for="contacto-nombre">Nombre y apellido</label>
+            <input
+              class="contacto-form__input"
+              id="contacto-nombre"
+              name="nombre"
+              type="text"
+              required
+              minlength="3"
+              placeholder="Ej. Gonzalo Pérez"
+            />
+          </div>
+
+          <div class="contacto-form__campo">
+            <label class="contacto-form__label" for="contacto-email">Correo electrónico</label>
+            <input
+              class="contacto-form__input"
+              id="contacto-email"
+              name="email"
+              type="email"
+              required
+              placeholder="Ej. tuemail@dominio.com"
+            />
+          </div>
+
+          <div class="contacto-form__campo">
+            <label class="contacto-form__label" for="contacto-telefono">Teléfono / WhatsApp</label>
+            <input
+              class="contacto-form__input"
+              id="contacto-telefono"
+              name="telefono"
+              type="tel"
+              required
+              minlength="8"
+              placeholder="Ej. 3511234567"
+            />
+          </div>
+
+          <div class="contacto-form__campo">
+            <label class="contacto-form__label" for="contacto-motivo">Motivo de consulta</label>
+            <select class="contacto-form__select" id="contacto-motivo" name="motivo" required>
+              <option value="">Seleccioná una opción</option>
+              <option value="Asesoramiento de talles y equipamiento">Asesoramiento de talles y equipamiento</option>
+              <option value="Consulta sobre suplementación">Consulta sobre suplementación</option>
+              <option value="Compra mayorista / gimnasios">Compra mayorista / gimnasios</option>
+              <option value="Otra consulta">Otra consulta</option>
+            </select>
+          </div>
+
+          <div class="contacto-form__campo">
+            <label class="contacto-form__label" for="contacto-mensaje">Mensaje</label>
+            <textarea
+              class="contacto-form__textarea"
+              id="contacto-mensaje"
+              name="mensaje"
+              rows="5"
+              required
+              minlength="10"
+              placeholder="Contanos en qué te podemos ayudar..."
+            ></textarea>
+          </div>
+
+          <p class="contacto-form__error" id="contacto-error" role="alert" aria-live="assertive"></p>
+
+          <button class="btn btn--primario" id="btn-enviar-contacto" type="submit">
+            Enviar consulta
+          </button>
+        </form>
+      </section>
+
+      <!-- Datos de contacto y ubicación -->
+      <aside class="contacto-info" aria-labelledby="info-titulo">
+        <h2 class="contacto-info__titulo" id="info-titulo">Datos del local</h2>
+        <ul class="contacto-info__lista">
+          <li class="contacto-info__item">
+            <strong>Ubicación:</strong> Córdoba Capital, Argentina
+          </li>
+          <li class="contacto-info__item">
+            <strong>Horarios:</strong> Lunes a Viernes de 9:00 a 19:00 hs — Sábados de 9:30 a 13:30 hs
+          </li>
+          <li class="contacto-info__item">
+            <strong>WhatsApp:</strong> +54 9 351 000-0000
+          </li>
+          <li class="contacto-info__item">
+            <strong>Email:</strong> contacto@fuerzabase.com.ar
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Pantalla de notificación: Confirmación de consulta -->
+  <dialog class="modal modal--notificacion" id="modal-contacto" aria-labelledby="modal-contacto-titulo">
+    <div class="modal__cabecera">
+      <h2 class="modal__titulo" id="modal-contacto-titulo">Consulta enviada</h2>
+      <button
+        class="modal__cerrar"
+        id="btn-cerrar-modal-contacto"
+        type="button"
+        aria-label="Cerrar notificación"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="modal__cuerpo">
+      <p class="modal__mensaje" id="modal-contacto-mensaje">
+        Recibimos tu consulta correctamente. Te vamos a responder a la brevedad.
+      </p>
+      <div class="modal__acciones">
+        <button class="btn btn--primario" id="btn-aceptar-modal-contacto" type="button">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="footer__contenido">
+      <p class="footer__marca">FuerzaBase — Córdoba, Argentina</p>
+      <ul class="footer__lista">
+        <li class="footer__item">WhatsApp: +54 9 351 000-0000</li>
+        <li class="footer__item">Email: contacto@fuerzabase.com.ar</li>
+        <li class="footer__item">
+          <a class="footer__enlace" href="./contacto.html">Consultas y mayoristas</a>
+        </li>
+      </ul>
+      <p class="footer__copy">&copy; 2026 FuerzaBase. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

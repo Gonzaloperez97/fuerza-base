@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "nombre": "Cinturón de Palanca 10 mm",
+    "categoria": "equipamiento",
+    "precio": 135000,
+    "descripcion": "Cuero reforzado de 10 mm con hebilla metálica de palanca rápida para sentadilla y peso muerto.",
+    "imagen": "./img/cinturon-palanca.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Rodilleras de Neopreno 7 mm",
+    "categoria": "equipamiento",
+    "precio": 68000,
+    "descripcion": "Par de rodilleras de alta densidad con compresión firme y estabilidad articular.",
+    "imagen": "./img/rodilleras.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Straps de Algodón Reforzado",
+    "categoria": "equipamiento",
+    "precio": 18000,
+    "descripcion": "Correas de agarre con acolchado en muñeca para series pesadas de tracción y peso muerto.",
+    "imagen": "./img/straps.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Creatina Monohidrato 300 g",
+    "categoria": "suplementacion",
+    "precio": 32000,
+    "descripcion": "Creatina pura micronizada sin sabor, 60 servicios de 5 g para fuerza y rendimiento.",
+    "imagen": "./img/creatina.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Proteína Whey 1 kg",
+    "categoria": "suplementacion",
+    "precio": 48000,
+    "descripcion": "Concentrado de suero lácteo sabor chocolate con 24 g de proteína por porción.",
+    "imagen": "./img/proteina.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Colágeno Hidrolizado + Vitamina C",
+    "categoria": "suplementacion",
+    "precio": 26000,
+    "descripcion": "Fórmula orientada al cuidado de tendones, ligamentos y articulaciones bajo carga.",
+    "imagen": "./img/colageno.jpg"
+  },
+  {
+    "id": 7,
+    "nombre": "Magnesio Líquido 250 ml",
+    "categoria": "accesorios",
+    "precio": 16000,
+    "descripcion": "Secado rápido y máximo agarre sin dejar polvo en el gimnasio.",
+    "imagen": "./img/magnesio.jpg"
+  },
+  {
+    "id": 8,
+    "nombre": "Shaker Reforzado 700 ml",
+    "categoria": "accesorios",
+    "precio": 12000,
+    "descripcion": "Vaso mezclador libre de BPA con rejilla anti-grumos y tapa a rosca antiderrame.",
+    "imagen": "./img/shaker.jpg"
+  },
+  {
+    "id": 9,
+    "nombre": "Almohadilla para Barra Olímpica",
+    "categoria": "accesorios",
+    "precio": 22000,
+    "descripcion": "Espuma de alta densidad con ajuste firme, ideal para hip thrust y sentadilla Zercher.",
+    "imagen": "./img/pad-barra.jpg"
+  }
+] 

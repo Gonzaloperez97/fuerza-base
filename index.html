@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="FuerzaBase: equipamiento de fuerza, powerlifting y suplementación deportiva en Córdoba, Argentina."
+  />
+  <title>FuerzaBase | Equipamiento de Fuerza y Suplementación</title>
+  <link rel="stylesheet" href="./css/principal.css" />
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <!-- Cabecera principal -->
+  <header class="header">
+    <div class="header__marca">
+      <a class="header__logo" href="./index.html" aria-label="FuerzaBase, ir al inicio">
+        FuerzaBase
+      </a>
+    </div>
+
+    <button
+      class="header__btn-menu"
+      id="btn-menu"
+      type="button"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="nav-principal"
+    >
+      ☰
+    </button>
+
+    <nav class="header__nav" id="nav-principal" aria-label="Navegación principal">
+      <ul class="header__lista">
+        <li class="header__item">
+          <a class="header__enlace header__enlace--activo" href="./index.html" aria-current="page">
+            Inicio
+          </a>
+        </li>
+        <li class="header__item">
+          <a class="header__enlace" href="./catalogo.html">Catálogo</a>
+        </li>
+        <li class="header__item">
+          <a class="header__enlace" href="./contacto.html">Contacto</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="main">
+    <!-- Hero / Presentación -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero__contenido">
+        <h1 class="hero__titulo" id="hero-titulo">
+          Equipamiento real para entrenamientos pesados
+        </h1>
+        <p class="hero__texto">
+          En FuerzaBase seleccionamos cinturones, rodilleras, accesorios y suplementación
+          pensados para quienes entrenan fuerza y musculación todos los días.
+        </p>
+        <a class="btn btn--primario" href="./catalogo.html">Ver catálogo</a>
+      </div>
+      <figure class="hero__media">
+        <img
+          class="hero__img"
+          src="./img/hero-gimnasio.jpg"
+          alt="Barra olímpica con discos en un gimnasio de entrenamiento de fuerza"
+        />
+      </figure>
+    </section>
+
+    <!-- Diferenciales de la marca -->
+    <section class="beneficios" aria-labelledby="beneficios-titulo">
+      <h2 class="beneficios__titulo" id="beneficios-titulo">¿Por qué elegir FuerzaBase?</h2>
+
+      <div class="beneficios__grilla">
+        <article class="beneficios__card">
+          <h3 class="beneficios__subtitulo">Calidad probada bajo carga</h3>
+          <p class="beneficios__texto">
+            Materiales resistentes pensados para aguantar sesiones intensas de sentadilla,
+            banca y peso muerto sin perder soporte.
+          </p>
+        </article>
+
+        <article class="beneficios__card">
+          <h3 class="beneficios__subtitulo">Asesoramiento técnico</h3>
+          <p class="beneficios__texto">
+            Te ayudamos a elegir el talle de cinturón o rodilleras y los suplementos que
+            mejor se adaptan a tu objetivo.
+          </p>
+        </article>
+
+        <article class="beneficios__card">
+          <h3 class="beneficios__subtitulo">Envíos desde Córdoba</h3>
+          <p class="beneficios__texto">
+            Armás tu pedido online, coordinás en minutos por WhatsApp y despachamos a
+            toda la provincia y al país.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Categorías destacadas -->
+    <section class="destacados" aria-labelledby="destacados-titulo">
+      <h2 class="destacados__titulo" id="destacados-titulo">Nuestras líneas</h2>
+
+      <div class="destacados__grilla">
+        <article class="destacados__card">
+          <h3 class="destacados__subtitulo">Equipamiento</h3>
+          <p class="destacados__texto">
+            Cinturones de palanca 10 mm, rodilleras de neopreno, straps y muñequeras.
+          </p>
+          <a class="destacados__enlace" href="./catalogo.html">Explorar equipamiento</a>
+        </article>
+
+        <article class="destacados__card">
+          <h3 class="destacados__subtitulo">Suplementación</h3>
+          <p class="destacados__texto">
+            Creatina monohidrato, proteína whey y colágeno hidrolizado con vitamina C.
+          </p>
+          <a class="destacados__enlace" href="./catalogo.html">Explorar suplementos</a>
+        </article>
+
+        <article class="destacados__card">
+          <h3 class="destacados__subtitulo">Accesorios</h3>
+          <p class="destacados__texto">
+            Magnesio líquido, shakers reforzados y almohadillas para barra.
+          </p>
+          <a class="destacados__enlace" href="./catalogo.html">Explorar accesorios</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="footer__contenido">
+      <p class="footer__marca">FuerzaBase — Córdoba, Argentina</p>
+      <ul class="footer__lista">
+        <li class="footer__item">WhatsApp: +54 9 351 000-0000</li>
+        <li class="footer__item">Email: contacto@fuerzabase.com.ar</li>
+        <li class="footer__item">
+          <a class="footer__enlace" href="./contacto.html">Consultas y mayoristas</a>
+        </li>
+      </ul>
+      <p class="footer__copy">&copy; 2026 FuerzaBase. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html> 

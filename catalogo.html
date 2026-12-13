@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Catálogo online de FuerzaBase: cinturones, rodilleras, creatina, colágeno y accesorios de entrenamiento con envío desde Córdoba."
+  />
+  <title>FuerzaBase | Catálogo</title>
+  <link rel="stylesheet" href="./css/principal.css" />
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/catalogo.js"></script>
+</head>
+<body>
+  <!-- Cabecera principal -->
+  <header class="header">
+    <div class="header__marca">
+      <a class="header__logo" href="./index.html" aria-label="FuerzaBase, ir al inicio">
+        FuerzaBase
+      </a>
+    </div>
+
+    <button
+      class="header__btn-menu"
+      id="btn-menu"
+      type="button"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="nav-principal"
+    >
+      ☰
+    </button>
+
+    <nav class="header__nav" id="nav-principal" aria-label="Navegación principal">
+      <ul class="header__lista">
+        <li class="header__item">
+          <a class="header__enlace" href="./index.html">Inicio</a>
+        </li>
+        <li class="header__item">
+          <a class="header__enlace header__enlace--activo" href="./catalogo.html" aria-current="page">
+            Catálogo
+          </a>
+        </li>
+        <li class="header__item">
+          <a class="header__enlace" href="./contacto.html">Contacto</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal (SPA / CSR) -->
+  <main class="main main-catalogo">
+    <section class="catalogo-intro" aria-labelledby="catalogo-titulo">
+      <div class="catalogo-intro__texto">
+        <h1 class="catalogo-intro__titulo" id="catalogo-titulo">Catálogo FuerzaBase</h1>
+        <p class="catalogo-intro__descripcion">
+          Filtrá por categoría, nombre o precio máximo y armá tu pedido para enviarlo directo por WhatsApp.
+        </p>
+      </div>
+
+      <button
+        class="btn btn--primario catalogo-intro__btn-carrito"
+        id="btn-abrir-carrito"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="modal-carrito"
+      >
+        Carrito (<span id="carrito-contador">0</span>)
+      </button>
+    </section>
+
+    <!-- Filtros dinámicos -->
+    <section class="filtros" aria-label="Filtros de productos">
+      <form class="filtros__form" id="form-filtros">
+        <div class="filtros__campo">
+          <label class="filtros__label" for="filtro-busqueda">Buscar producto</label>
+          <input
+            class="filtros__input"
+            id="filtro-busqueda"
+            name="busqueda"
+            type="search"
+            placeholder="Ej. cinturón, creatina..."
+          />
+        </div>
+
+        <div class="filtros__campo">
+          <label class="filtros__label" for="filtro-categoria">Categoría</label>
+          <select class="filtros__select" id="filtro-categoria" name="categoria">
+            <option value="todas">Todas</option>
+            <option value="equipamiento">Equipamiento</option>
+            <option value="suplementacion">Suplementación</option>
+            <option value="accesorios">Accesorios</option>
+          </select>
+        </div>
+
+        <div class="filtros__campo">
+          <label class="filtros__label" for="filtro-precio">
+            Precio máximo: $<output id="salida-precio" for="filtro-precio" form="form-filtros">150000</output>
+          </label>
+          <input
+            class="filtros__rango"
+            id="filtro-precio"
+            name="precio"
+            type="range"
+            min="10000"
+            max="150000"
+            step="5000"
+            value="150000"
+          />
+        </div>
+
+        <div class="filtros__acciones">
+          <button class="btn btn--secundario" id="btn-limpiar-filtros" type="button">
+            Limpiar filtros
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Grilla dinámica de productos (inyectada con JS desde JSON) -->
+    <section
+      class="catalogo-grilla"
+      id="catalogo-lista"
+      aria-live="polite"
+      aria-label="Listado de productos"
+    >
+      <p class="catalogo-grilla__estado">Cargando productos...</p>
+    </section>
+  </main>
+
+  <!-- Ventana emergente: Carrito de compras -->
+  <dialog class="modal" id="modal-carrito" aria-labelledby="carrito-titulo">
+    <div class="modal__cabecera">
+      <h2 class="modal__titulo" id="carrito-titulo">Tu carrito</h2>
+      <button
+        class="modal__cerrar"
+        id="btn-cerrar-carrito"
+        type="button"
+        aria-label="Cerrar carrito"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="modal__cuerpo">
+      <div class="carrito-lista" id="carrito-items" aria-live="polite">
+        <p class="carrito-lista__vacio">Tu carrito está vacío.</p>
+      </div>
+
+      <p class="carrito-resumen">
+        Total: <strong id="carrito-total">$0</strong>
+      </p>
+
+      <form class="carrito-form" id="form-pedido" novalidate>
+        <div class="carrito-form__campo">
+          <label class="carrito-form__label" for="pedido-nombre">Tu nombre</label>
+          <input
+            class="carrito-form__input"
+            id="pedido-nombre"
+            name="nombre"
+            type="text"
+            required
+            placeholder="Ej. Gonzalo Pérez"
+          />
+        </div>
+
+        <div class="carrito-form__campo">
+          <label class="carrito-form__label" for="pedido-entrega">Modalidad de entrega</label>
+          <select class="carrito-form__select" id="pedido-entrega" name="entrega" required>
+            <option value="Retiro en local (Córdoba Capital)">Retiro en local (Córdoba Capital)</option>
+            <option value="Envío a domicilio">Envío a domicilio</option>
+          </select>
+        </div>
+
+        <p class="carrito-form__error" id="pedido-error" role="alert" aria-live="assertive"></p>
+
+        <div class="modal__acciones">
+          <button class="btn btn--secundario" id="btn-vaciar-carrito" type="button">
+            Vaciar carrito
+          </button>
+          <button class="btn btn--primario" id="btn-confirmar-pedido" type="submit">
+            Enviar pedido por WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Pantalla de notificación: Confirmación de pedido -->
+  <dialog class="modal modal--notificacion" id="modal-confirmacion" aria-labelledby="confirmacion-titulo">
+    <div class="modal__cabecera">
+      <h2 class="modal__titulo" id="confirmacion-titulo">Pedido generado</h2>
+      <button
+        class="modal__cerrar"
+        id="btn-cerrar-confirmacion"
+        type="button"
+        aria-label="Cerrar notificación"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="modal__cuerpo">
+      <p class="modal__mensaje" id="confirmacion-mensaje">
+        Tu pedido fue preparado correctamente. Se abrió WhatsApp con el detalle para finalizar la compra.
+      </p>
+      <div class="modal__acciones">
+        <button class="btn btn--primario" id="btn-aceptar-confirmacion" type="button">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="footer__contenido">
+      <p class="footer__marca">FuerzaBase — Córdoba, Argentina</p>
+      <ul class="footer__lista">
+        <li class="footer__item">WhatsApp: +54 9 351 000-0000</li>
+        <li class="footer__item">Email: contacto@fuerzabase.com.ar</li>
+        <li class="footer__item">
+          <a class="footer__enlace" href="./contacto.html">Consultas y mayoristas</a>
+        </li>
+      </ul>
+      <p class="footer__copy">&copy; 2026 FuerzaBase. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
